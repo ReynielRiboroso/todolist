@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do list</title>
+</head>
+<body>
+    <h1 id="heading">This is My To do List</h1>
+
+    <form>
+        <label for="task"> Input Task : </label>
+        <input type="text" id="task" name="task"><br/>
+        <button id="button">Add Task</button>
+    </form>
+    <ul id = "list"></ul>
+    <div id="alert">Please Enter a Task</div>
+
+</body>
+
+<script>
+    const button = document.getElementById("button");
+    const task = document.getElementById("task");
+    const list = document.getElementById("list");
+    const alertBox = document.getElementById("alert");
+
+    button.addEventListener("click", (event)=>{
+        event.preventDefault();
+        const li = document.createElement("li");
+        li.textContent = task.value;
+        list.append(li);
+
+       if(task.value === ""){
+            alertBox.style.display = "block";
+         } else {
+            alertBox.style.display = "none";
+         }
+    })
+</script>
